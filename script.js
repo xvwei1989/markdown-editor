@@ -119,6 +119,26 @@ class MarkdownEditor {
         this.elements.markdownInput.addEventListener('input', () => {
             this.autoSave();
         });
+
+        // Load saved content on startup
+        this.loadAutoSave();
+    }
+
+    loadAutoSave() {
+        const savedContent = localStorage.getItem('markdown-editor-content');
+        if (savedContent) {
+            this.elements.markdownInput.value = savedContent;
+            this.updatePreview();
+            this.updateStats();
+            this.showSaveStatus('已加载最近保存的内容');
+        }
+    }
+
+    autoSave() {
+        const content = this.elements.markdownInput.value;
+        localStorage.setItem('markdown-editor-content', content);
+        
+        this.showSaveStatus('已自动保存', 1000);
     }
 
     debounceUpdate() {
